@@ -33,9 +33,10 @@ export default function App() {
         return;
       }
       const { coords } = await Location.getCurrentPositionAsync({});
-      mapRef.current?.animateCamera({
-        center: { latitude: coords.latitude, longitude: coords.longitude },
-      });
+      const coordinate = { latitude: coords.latitude, longitude: coords.longitude };
+      setPlace({ name: 'Ma position', coordinate });
+      setDetailsVisible(false);
+      mapRef.current?.animateCamera({ center: coordinate });
     } catch {
       Alert.alert('Localisation indisponible', 'Vérifie que la localisation est activée, puis réessaie.');
     } finally {
