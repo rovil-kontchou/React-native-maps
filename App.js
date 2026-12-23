@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
 import MapView, { Marker } from 'react-native-maps';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import * as Location from 'expo-location';
+import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
 
 const INITIAL_REGION = {
   latitude: 37.78825,
@@ -19,6 +20,27 @@ export default function App() {
     },
   });
   const [detailsVisible, setDetailsVisible] = useState(false);
+  const [locating, setLocating] = useState(false);
+
+  const handleLocate = async () => {
+    if (locating) return;
+    setLocating(true);
+    try {
+      const permission = await Location.requestForegroundPermissionsAsync();
+      if (permission.status !== 'granted') {
+        Alert.alert('Localisation refusée', 'Autorise la localisation dans les paramètres pour utiliser cette fonction.');
+        return;
+      }
+      const { coords } = await Location.getCurrentPositionAsync({});
+      mapRef.current?.animateCamera({
+        center: { latitude: coords.latitude, longitude: coords.longitude },
+      });
+    } catch {
+      Alert.alert('Localisation indisponible', 'Vérifie que la localisation est activée, puis réessaie.');
+    } finally {
+      setLocating(false);
+    }
+  };
 
   const handleMapPress = (event) => {
     const { coordinate, name } = event.nativeEvent;
@@ -44,6 +66,16 @@ export default function App() {
           }}
         />
       </MapView>
+      <Pressable
+        style={styles.locateButton}
+        onPress={handleLocate}
+        disabled={locating}
+        accessibilityRole="button"
+        accessibilityLabel="Centrer sur ma position"
+        accessibilityState={{ disabled: locating }}
+      >
+        <Text style={styles.locateText}>{locating ? 'Localisation…' : 'Ma position'}</Text>
+      </Pressable>
       {detailsVisible && (
         <View style={styles.card}>
           <View style={styles.cardHeader}>
@@ -67,6 +99,19 @@ const styles = StyleSheet.create({
   map: {
     width: '100%',
     height: '100%',
+  },
+  locateButton: {
+    position: 'absolute',
+    top: 60,
+    right: 16,
+    padding: 12,
+    borderRadius: 8,
+    backgroundColor: 'white',
+    elevation: 4,
+  },
+  locateText: {
+    color: '#2563eb',
+    fontWeight: 'bold',
   },
   card: {
     position: 'absolute',
