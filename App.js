@@ -67,7 +67,7 @@ export default function App() {
         />
       </MapView>
       <Pressable
-        style={styles.locateButton}
+        style={[styles.locateButton, detailsVisible && styles.locateButtonAboveCard]}
         onPress={handleLocate}
         disabled={locating}
         accessibilityRole="button"
@@ -102,12 +102,15 @@ const styles = StyleSheet.create({
   },
   locateButton: {
     position: 'absolute',
-    top: 60,
+    bottom: 32,
     right: 16,
     padding: 12,
     borderRadius: 8,
     backgroundColor: 'white',
     elevation: 4,
+  },
+  locateButtonAboveCard: {
+    bottom: 160,
   },
   locateText: {
     color: '#2563eb',
