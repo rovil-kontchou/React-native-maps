@@ -29,6 +29,7 @@ export default function App() {
         style={styles.map}
         initialRegion={INITIAL_REGION}
         onPress={handleMapPress}
+        onPoiClick={handleMapPress}
       >
         <Marker coordinate={marker} title="Emplacement sélectionné" />
       </MapView>
