@@ -1,7 +1,8 @@
 import React, { useRef, useState } from 'react';
 import MapView, { Marker } from 'react-native-maps';
 import * as Location from 'expo-location';
-import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
+import { MaterialIcons } from '@expo/vector-icons';
+import { ActivityIndicator, Alert, Pressable, StyleSheet, Text, View } from 'react-native';
 
 const INITIAL_REGION = {
   latitude: 37.78825,
@@ -74,7 +75,11 @@ export default function App() {
         accessibilityLabel="Centrer sur ma position"
         accessibilityState={{ disabled: locating }}
       >
-        <Text style={styles.locateText}>{locating ? 'Localisation…' : 'Ma position'}</Text>
+        {locating ? (
+          <ActivityIndicator color="#2563eb" size="small" />
+        ) : (
+          <MaterialIcons name="my-location" size={24} color="#2563eb" />
+        )}
       </Pressable>
       {detailsVisible && (
         <View style={styles.card}>
@@ -104,17 +109,16 @@ const styles = StyleSheet.create({
     position: 'absolute',
     bottom: 32,
     right: 16,
-    padding: 12,
-    borderRadius: 8,
+    width: 48,
+    height: 48,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 24,
     backgroundColor: 'white',
     elevation: 4,
   },
   locateButtonAboveCard: {
     bottom: 160,
-  },
-  locateText: {
-    color: '#2563eb',
-    fontWeight: 'bold',
   },
   card: {
     position: 'absolute',
