@@ -150,7 +150,11 @@ export default function App() {
     const { coordinate, name } = event.nativeEvent;
     setPlace({ name: name || 'Emplacement sélectionné', coordinate });
     setDetailsVisible(true);
-    mapRef.current?.animateCamera({ center: coordinate });
+    mapRef.current?.animateToRegion({
+      ...coordinate,
+      latitudeDelta: 0.005,
+      longitudeDelta: 0.005,
+    });
   };
 
   return (
