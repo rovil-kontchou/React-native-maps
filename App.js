@@ -118,6 +118,16 @@ export default function App() {
           returnKeyType="search"
           onSubmitEditing={handleSearch}
         />
+        {query.length > 0 && (
+          <Pressable
+            style={styles.clearButton}
+            onPress={() => setQuery('')}
+            accessibilityRole="button"
+            accessibilityLabel="Effacer la recherche"
+          >
+            <MaterialIcons name="close" size={22} color="#64748b" />
+          </Pressable>
+        )}
         <Pressable
           style={styles.searchButton}
           onPress={handleSearch}
@@ -186,6 +196,12 @@ const styles = StyleSheet.create({
   },
   searchButton: {
     width: 48,
+    height: 48,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  clearButton: {
+    width: 44,
     height: 48,
     alignItems: 'center',
     justifyContent: 'center',
