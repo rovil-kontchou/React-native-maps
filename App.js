@@ -2,26 +2,33 @@ import React, { useState } from 'react';
 import MapView, { Marker } from 'react-native-maps';
 import { StyleSheet, View } from 'react-native';
 
+const INITIAL_REGION = {
+  latitude: 37.78825,
+  longitude: -122.4324,
+  latitudeDelta: 0.0922,
+  longitudeDelta: 0.0421,
+};
+
 export default function App() {
+  const [markers, setMarkers] = useState([
+    { latitude: INITIAL_REGION.latitude, longitude: INITIAL_REGION.longitude },
+  ]);
 
-  const [region, setRegion] = useState({
-    latitude: 37.78825,
-    longitude: -122.4324,
-    latitudeDelta: 0.0922,
-    longitudeDelta: 0.0421,
-  })
-
-  const handleRegionChange = (newRegion) => {
-    setRegion(newRegion);
+  const handleMapPress = (event) => {
+    const coordinate = event.nativeEvent.coordinate;
+    setMarkers((currentMarkers) => [...currentMarkers, coordinate]);
   };
 
   return (
     <View style={styles.container}>
-      <MapView 
-      style={styles.map} 
-      region={region}
+      <MapView
+        style={styles.map}
+        initialRegion={INITIAL_REGION}
+        onPress={handleMapPress}
       >
-        <Marker coordinate={region} title='Marker' />
+        {markers.map((coordinate, index) => (
+          <Marker key={index} coordinate={coordinate} title={`Marqueur ${index + 1}`} />
+        ))}
       </MapView>
     </View>
   );
