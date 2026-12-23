@@ -36,7 +36,11 @@ export default function App() {
       const coordinate = { latitude: coords.latitude, longitude: coords.longitude };
       setPlace({ name: 'Ma position', coordinate });
       setDetailsVisible(false);
-      mapRef.current?.animateCamera({ center: coordinate });
+      mapRef.current?.animateToRegion({
+        ...coordinate,
+        latitudeDelta: 0.005,
+        longitudeDelta: 0.005,
+      });
     } catch {
       Alert.alert('Localisation indisponible', 'Vérifie que la localisation est activée, puis réessaie.');
     } finally {
